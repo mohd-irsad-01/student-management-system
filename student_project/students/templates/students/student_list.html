@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0efff; padding: 20px 18px; }
+        .container { max-width: 1250px; margin: auto; }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+            color: white; padding: 28px 28px; border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(219,39,119,0.25);
+            position: relative; overflow: hidden;
+        }
+        .header::after {
+            content: "🎓"; position: absolute; right: 25px; top: 8px;
+            font-size: 95px; opacity: 0.15;
+        }
+        .header h1 { font-size: 28px; font-weight: 700; }
+        .header p { opacity: 0.9; margin-top: 6px; font-size: 13.5px; }
+
+        /* Stats */
+        .stats { display: flex; gap: 14px; margin: 18px 0; }
+        .stat-card {
+            background: white; flex: 1; padding: 18px 10px;
+            border-radius: 18px; text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        }
+        .stat-card .icon { font-size: 22px; }
+        .stat-card h2 { font-size: 28px; margin: 4px 0 2px; color: #1e1b4b; }
+        .stat-card p { color: #888; font-size: 12px; }
+        .stat-card:nth-child(1) h2 { color: #7c3aed; }
+        .stat-card:nth-child(2) h2 { color: #2563eb; }
+        .stat-card:nth-child(3) h2 { color: #db2777; }
+
+        /* Main Grid - Left Form + Right Table */
+        .main-grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+
+        /* Card */
+        .card {
+            background: white; padding: 24px; border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        }
+        .card h3 { font-size: 17px; color: #1e1b4b; margin-bottom: 16px; }
+        .form-col { display: flex; flex-direction: column; gap: 14px; }
+        input {
+            width: 100%; padding: 13px 15px; border: 1.5px solid #eee;
+            border-radius: 12px; outline: none; font-size: 14px;
+            background: #fafaff;
+        }
+        input:focus { border-color: #7c3aed; background: white; box-shadow: 0 0 0 4px #f3e8ff; }
+        .btn-add {
+            width: 100%; margin-top: 16px; padding: 14px; border: none;
+            border-radius: 12px; color: white; font-size: 15px; font-weight: 600;
+            background: linear-gradient(90deg, #7c3aed, #db2777); cursor: pointer;
+            box-shadow: 0 8px 20px rgba(219,39,119,0.25);
+        }
+        .tip-box {
+            margin-top: 20px; background: #f8f7ff; padding: 14px;
+            border-radius: 12px; font-size: 13px; color: #555; line-height: 1.6;
+        }
+        .tip-box b { color: #7c3aed; }
+
+        /* Search */
+        .search-row { display: flex; gap: 10px; margin-bottom: 16px; }
+        .btn-search {
+            padding: 13px 22px; border: none; border-radius: 12px;
+            background: #1e1b4b; color: white; cursor: pointer; font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        th { background: #f8f7ff; color: #5b21b6; padding: 13px 10px; font-size: 12px; text-align: left; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 13px 10px; border-top: 1px solid #f1f1f1; font-size: 14px; white-space: nowrap; }
+        tr:hover td { background: #fdf4ff; }
+        .avatar {
+            width: 32px; height: 32px; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; color: white;
+            font-weight: 700; font-size: 13px; margin-right: 8px; vertical-align: middle;
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+        }
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-bca { background: #dbeafe; color: #1d4ed8; }
+        .badge-mca { background: #fce7f3; color: #be185d; }
+        .btn-edit {
+            background: #eff6ff; color: #2563eb; padding: 7px 13px;
+            border-radius: 20px; text-decoration: none; font-size: 12px; font-weight: 600;
+        }
+        .btn-delete {
+            background: #fef2f2; color: #dc2626; padding: 7px 13px;
+            border-radius: 20px; text-decoration: none; font-size: 12px; font-weight: 600; margin-left: 4px;
+        }
+
+        /* Mobile me neeche-neeche aa jayega */
+        @media (max-width: 850px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 21px; }
+            .header::after { font-size: 60px; }
+            .stats { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Student Management System</h1>
+        <p>Manage Students Smartly • Django Project</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card"><div class="icon">👥</div><h2>{{ students|length }}</h2><p>Total Students</p></div>
+        <div class="stat-card"><div class="icon">📚</div><h2>BCA</h2><p>Course</p></div>
+        <div class="stat-card"><div class="icon">🎓</div><h2>MCA</h2><p>Course</p></div>
+    </div>
+
+    <div class="main-grid">
+
+        <!-- LEFT SIDE : FORM -->
+        <div class="card">
+            <h3>➕ Add New Student</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-col">
+                    <input type="text" name="name" placeholder="Student Name" required>
+                    <input type="text" name="roll_no" placeholder="Roll No" required>
+                    <input type="text" name="course" placeholder="Course (BCA / MCA)" required>
+                    <input type="text" name="phone" placeholder="Phone Number" required>
+                </div>
+                <button class="btn-add" type="submit">+ Add Student</button>
+            </form>
+
+            <div class="tip-box">
+                <b>💡 Tip:</b><br>
+                After adding the student, they will appear in the list on the right side. You can search by name.
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE : TABLE -->
+        <div class="card">
+            <form method="GET" class="search-row">
+                <input type="text" name="search" placeholder="🔍 Search by Name..." value="{{ search }}">
+                <button class="btn-search" type="submit">Search</button>
+            </form>
+
+            <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll No</th>
+                    <th>Course</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+                {% for s in students %}
+                <tr>
+                    <td><span class="avatar">{{ s.name|first|upper }}</span><b>{{ s.name }}</b></td>
+                    <td>{{ s.roll_no }}</td>
+                    <td><span class="badge {% if s.course == 'BCA' %}badge-bca{% else %}badge-mca{% endif %}">{{ s.course }}</span></td>
+                    <td>{{ s.phone }}</td>
+                    <td>
+                        <a class="btn-edit" href="{% url 'edit_student' s.id %}">Edit</a>
+                        <a class="btn-delete" href="{% url 'delete_student' s.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" style="text-align:center; padding:20px; color:#888;">No Student Found</td></tr>
+                {% endfor %}
+            </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
