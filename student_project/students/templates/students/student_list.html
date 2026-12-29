@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Student Management System</title>
+<title>Student Management System | Mohd Irsad</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -45,7 +45,7 @@ body {
     color: white;
     padding: 30px 7%;
     border-radius: 0 0 28px 28px;
-    box-shadow: 0 10px 30px rgba(49, 46, 129, .2);
+    box-shadow: 0 10px 30px rgba(49,46,129,.2);
 }
 
 .header::before,
@@ -95,7 +95,7 @@ body {
     margin: 30px auto;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
 
 @keyframes fadeUp {
     from {
@@ -108,16 +108,7 @@ body {
     }
 }
 
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-5px);
-    }
-}
-
-/* STATS CARDS */
+/* DASHBOARD STATS */
 
 .stats {
     display: grid;
@@ -133,7 +124,7 @@ body {
     border: 1px solid rgba(255,255,255,.8);
     border-radius: 20px;
     padding: 23px;
-    box-shadow: 0 8px 25px rgba(30, 41, 59, .05);
+    box-shadow: 0 8px 25px rgba(30,41,59,.05);
     animation: fadeUp .6s ease both;
     transition: transform .3s, box-shadow .3s;
 }
@@ -148,7 +139,7 @@ body {
 
 .card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 15px 30px rgba(30, 41, 59, .10);
+    box-shadow: 0 15px 30px rgba(30,41,59,.10);
 }
 
 .card::after {
@@ -242,7 +233,7 @@ input:focus {
     box-shadow: 0 0 0 4px rgba(124,58,237,.10);
 }
 
-/* BUTTONS */
+/* ADD BUTTON */
 
 .btn {
     width: 100%;
@@ -269,7 +260,7 @@ input:focus {
     transform: scale(.98);
 }
 
-/* TIP BOX */
+/* QUICK TIP */
 
 .tip {
     background: #f5f3ff;
@@ -311,7 +302,7 @@ input:focus {
     background: #7c3aed;
 }
 
-/* TABLE */
+/* STUDENT TABLE */
 
 .table-wrap {
     width: 100%;
@@ -350,7 +341,7 @@ tbody tr:hover {
     background: #faf8ff;
 }
 
-/* ACTION BUTTONS */
+/* EDIT AND DELETE */
 
 .edit, .del {
     display: inline-block;
@@ -389,13 +380,60 @@ tbody tr:hover {
     color: #94a3b8;
 }
 
-/* MOBILE RESPONSIVE */
+/* FOOTER */
+
+.footer {
+    width: 100%;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 30px;
+    background: linear-gradient(120deg, #111827, #312e81, #6d28d9);
+    color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(49,46,129,.18);
+    animation: fadeUp .8s ease both;
+}
+
+.footer h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 8px;
+}
+
+.footer b {
+    color: #c4b5fd;
+}
+
+.footer span {
+    display: block;
+    color: #a5b4fc;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.footer .copyright {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 18px;
+    margin-top: 20px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* TABLET RESPONSIVE */
 
 @media(max-width: 900px) {
     .main {
         grid-template-columns: 1fr;
     }
 }
+
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 600px) {
 
@@ -444,7 +482,7 @@ tbody tr:hover {
         font-size: 16px;
     }
 
-    /* Mobile student cards */
+    /* MOBILE STUDENT CARDS */
 
     .table-wrap {
         overflow: visible;
@@ -504,9 +542,18 @@ tbody tr:hover {
     .search-row button {
         padding: 0 15px;
     }
+
+    .footer {
+        padding: 28px 15px;
+        border-radius: 16px;
+    }
+
+    .footer h3 {
+        font-size: 17px;
+    }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* ACCESSIBILITY */
 
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -514,7 +561,16 @@ tbody tr:hover {
         transition-duration: .01ms !important;
     }
 }
-
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
 </style>
 </head>
 
@@ -524,7 +580,7 @@ tbody tr:hover {
 
 <div class="header">
     <h1>🎓 Student Management System</h1>
-    <p>Manage Students Smartly • Django Project</p>
+    <p>Manage Students Smartly • Django Project • Developed by Mohd Irsad</p>
 </div>
 
 <div class="wrap">
@@ -562,6 +618,11 @@ tbody tr:hover {
         <div class="box">
 
             <h2>➕ Add New Student</h2>
+            {% if error %}
+            <div class="error-message">
+               ⚠️ {{ error }}
+            </div>
+            {% endif %}
 
             <form method="POST">
                 {% csrf_token %}
@@ -671,8 +732,7 @@ tbody tr:hover {
 
                         <tr>
                             <td colspan="5" class="empty">
-                                📭 No students found.
-                                Add your first student!
+                                📭 No students found. Add your first student!
                             </td>
                         </tr>
 
@@ -687,6 +747,25 @@ tbody tr:hover {
         </div>
 
     </div>
+
+    <!-- FOOTER: OUTSIDE MAIN GRID -->
+
+    <footer class="footer">
+
+        <h3>🎓 Student Management System</h3>
+
+        <p>
+            Designed & Developed by
+            <b>Mohd Irsad</b>
+        </p>
+
+        <span>Built with Python & Django ❤️</span>
+
+        <p class="copyright">
+            © 2026 Mohd Irsad. All Rights Reserved.
+        </p>
+
+    </footer>
 
 </div>
 
